@@ -104,14 +104,15 @@ rendering the dashboard. Local tests do not replace live preview sign-off.
 
 ## Durable email queue follow-up
 
-The prepared `20261111013842_durable_email_outbox.sql` migration is additive and
-has not been applied to the existing production project. It requires migration
+The `20261111013842_durable_email_outbox.sql` source is additive and has
+been applied to the existing production project. It requires migration
 010's delivery table and preference column, which already exist in production.
 It adds transactional enqueue triggers and a service-role-only claim function.
 The separate `supabase/setup/email_worker_scheduler.sql` provisions Cron/pg_net
 and a private Vault-backed wake-up function after worker deployment.
 
-Follow the exact rollout order in `EMAIL_DELIVERY_RUNBOOK.md`. Preview shares the
+The scheduler and signed worker are also deployed. Do not reapply this setup.
+See `EMAIL_DELIVERY_RUNBOOK.md` for deployment and recovery dependencies. Preview shares the
 production database, so this requires a reviewed production change rather than a
 preview-only migration. Do not apply scheduler setup without the matching worker
 secret and production deployment. Keep Auth SMTP configuration separate.

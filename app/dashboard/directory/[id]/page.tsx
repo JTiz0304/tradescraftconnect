@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '../../../lib/supabase'
 import {
+  formatRadius,
   availabilityLabels,
   employmentOptions,
   verificationLabels,
@@ -135,7 +136,7 @@ export default function MemberProfilePage() {
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400 mt-4">
                 {profile.trade_type && <span>🔧 {profile.trade_type}</span>}
                 {profile.location && <span>📍 {profile.location}</span>}
-                {profile.work_radius && <span>📏 {profile.work_radius} mile radius</span>}
+                {profile.work_radius && <span>📏 {formatRadius(profile.work_radius)} radius</span>}
                 {typeof profile.years_experience === 'number' && <span>🧰 {profile.years_experience} years</span>}
               </div>
               {profile.availability_status !== 'not_listed' && (

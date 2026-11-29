@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { formatRadius } from '../../lib/profile'
 import { supabase } from '../../lib/supabase'
 
 type Profile = {
@@ -68,7 +69,7 @@ export default function ProfessionalDashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <InfoRow label="Trade" value={profile?.trade_type} />
             <InfoRow label="Location" value={profile?.location} />
-            <InfoRow label="Work Radius" value={profile?.work_radius ? `${profile.work_radius} miles` : undefined} />
+            <InfoRow label="Work Radius" value={profile?.work_radius ? formatRadius(profile.work_radius) : undefined} />
             <InfoRow label="Email" value={profile?.email} />
           </div>
         </div>

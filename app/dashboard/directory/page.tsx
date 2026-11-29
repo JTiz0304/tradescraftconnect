@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../lib/supabase'
-import { availabilityLabels, tradeOptions, verificationLabels } from '../../lib/profile'
+import { formatRadius, availabilityLabels, tradeOptions, verificationLabels } from '../../lib/profile'
 
 type Profile = {
   id: string
@@ -345,7 +345,7 @@ export default function DirectoryPage() {
                     <p className="text-sm text-gray-400">📍 {profile.location}</p>
                   )}
                   {profile.work_radius && (
-                    <p className="text-sm text-gray-400">📏 {profile.work_radius} mile radius</p>
+                    <p className="text-sm text-gray-400">📏 {formatRadius(profile.work_radius)} radius</p>
                   )}
                   {typeof profile.years_experience === 'number' && (
                     <p className="text-sm text-gray-400">🧰 {profile.years_experience} years in trade</p>

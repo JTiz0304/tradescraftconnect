@@ -13,19 +13,25 @@ export default function DashboardNav() {
   const pathname = usePathname()
   const router = useRouter()
   const panelRef = useRef<HTMLDivElement>(null)
+  const accessRequest = useRef(0)
+  const [accountEmail, setAccountEmail] = useState('')
   const [userType, setUserType] = useState<UserType | null>(null)
   const [isAdmin, setIsAdmin] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [unreadMessages, setUnreadMessages] = useState(0)
 
   const loadAccess = useCallback(async () => {
+    const request = ++accessRequest.current
     const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return
+    if (request !== accessRequest.current) return
+    if (!user) { setAccountEmail(''); setUserType(null); setIsAdmin(false); setUnreadMessages(0); return }
+    setAccountEmail(user.email ?? '')
     const [{ data: profile }, { data: adminAccess }, { count }] = await Promise.all([
       supabase.from('profiles').select('user_type').eq('id', user.id).single(),
       supabase.rpc('is_admin'),
       supabase.from('application_messages').select('id', { count: 'exact', head: true }).eq('recipient_id', user.id).is('read_at', null),
     ])
+    if (request !== accessRequest.current) return
     setUserType((profile?.user_type as UserType | undefined) ?? null)
     setIsAdmin(Boolean(adminAccess))
     setUnreadMessages(count ?? 0)
@@ -34,7 +40,9 @@ export default function DashboardNav() {
   useEffect(() => {
     const timer = window.setTimeout(() => { void loadAccess() }, 0)
     const poller = window.setInterval(() => { void loadAccess() }, 30000)
-    return () => { window.clearTimeout(timer); window.clearInterval(poller) }
+    const refresh = () => { void loadAccess() }
+    window.addEventListener('tcc:messages-read', refresh)
+    return () => { accessRequest.current++; window.clearTimeout(timer); window.clearInterval(poller); window.removeEventListener('tcc:messages-read', refresh) }
   }, [loadAccess])
 
   useEffect(() => {
@@ -111,6 +119,7 @@ export default function DashboardNav() {
           </div>
         </div>
       </div>
+      {accountEmail && <div className="mx-auto max-w-7xl px-4 pb-2 text-xs text-gray-400 sm:px-6"><p className="truncate" title={accountEmail}>Signed in as <span className="text-gray-200">{accountEmail}</span></p></div>}
     </header>
   )
 }
