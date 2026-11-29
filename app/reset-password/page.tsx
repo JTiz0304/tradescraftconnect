@@ -39,28 +39,29 @@ export default function ResetPasswordPage() {
         ) : (
           <>
             <h1 className="text-3xl font-bold text-center mb-2">Reset your password</h1>
-        <p className="text-gray-400 text-center mb-8">Enter your email and we’ll send you a reset link</p>
+            <p className="text-gray-400 text-center mb-8">Enter your email and we’ll send you a reset link</p>
 
-            <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          aria-label="Email"
-          autoComplete="email"
-          required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleReset()}
-              className={inputClass}
-            />
+            <form onSubmit={event => { event.preventDefault(); void handleReset() }}>
+              <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                aria-label="Email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={inputClass}
+              />
 
-            <button
-              onClick={handleReset}
-              disabled={loading}
-              className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition mt-2"
-            >
-              {loading ? 'Sending...' : 'Send Reset Link'}
-            </button>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition mt-2"
+              >
+                {loading ? 'Sending...' : 'Send Reset Link'}
+              </button>
+            </form>
 
             {message && <p className="text-red-400 text-sm mt-3 text-center">{message}</p>}
 
