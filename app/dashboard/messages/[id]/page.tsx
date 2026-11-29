@@ -24,7 +24,10 @@ export default function MessageThreadPage() {
     const rows = (data ?? []) as ThreadMessage[]
     setMessages(rows)
     const unreadIds = rows.filter(message => message.sender_id !== currentUserId && !message.read_at).map(message => message.id)
-    if (unreadIds.length) await supabase.from('application_messages').update({ read_at: new Date().toISOString() }).in('id', unreadIds)
+    if (unreadIds.length) {
+      const { error: readError } = await supabase.from('application_messages').update({ read_at: new Date().toISOString() }).in('id', unreadIds)
+      if (!readError) window.dispatchEvent(new Event('tcc:messages-read'))
+    }
   }, [id])
 
   useEffect(() => {
@@ -59,7 +62,8 @@ export default function MessageThreadPage() {
     return () => window.clearInterval(poller)
   }, [loadMessages, userId])
 
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages])
+  const lastMessageId = messages.at(-1)?.id
+  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }, [lastMessageId])
 
   const sendMessage = async (event: FormEvent) => {
     event.preventDefault()
@@ -95,7 +99,7 @@ export default function MessageThreadPage() {
           <div className="p-4 border-t border-gray-800">
             {closed ? <p className="text-sm text-gray-400 text-center py-2">This conversation is read-only because the job is closed or the application was declined.</p> : (
               <form onSubmit={sendMessage} className="flex gap-3 items-end">
-                <div className="flex-1"><textarea value={body} onChange={event => setBody(event.target.value)} maxLength={2000} rows={2} placeholder="Write a message..." className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 resize-none focus:outline-none focus:border-orange-500" />{error && <p className="text-red-400 text-xs mt-1">{error}</p>}</div>
+                <div className="flex-1"><textarea aria-label="Message" value={body} onChange={event => setBody(event.target.value)} maxLength={2000} rows={2} placeholder="Write a message..." className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 resize-none focus:outline-none focus:border-orange-500" />{error && <p className="text-red-400 text-xs mt-1">{error}</p>}</div>
                 <button type="submit" disabled={sending || !body.trim()} className="bg-orange-500 hover:bg-orange-600 disabled:opacity-50 font-semibold px-5 py-3 rounded-xl">{sending ? 'Sending...' : 'Send'}</button>
               </form>
             )}

@@ -49,39 +49,41 @@ export default function SignupPage() {
         <h1 className="text-3xl font-bold text-center mb-2">Create your account</h1>
         <p className="text-gray-400 text-center mb-8">Join TradesCraftConnect to get started</p>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          aria-label="Email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={inputClass}
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          aria-label="Password"
-          autoComplete="new-password"
-          minLength={8}
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className={inputClass}
-        />
+        <form onSubmit={event => { event.preventDefault(); void handleSignup() }}>
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            aria-label="Email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputClass}
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            aria-label="Password"
+            autoComplete="new-password"
+            minLength={8}
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className={inputClass}
+          />
 
-        <label className="mb-3 flex items-start gap-3 text-sm text-gray-400"><input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} className="mt-1 h-4 w-4 accent-orange-500" /><span>I agree to the <Link href="/terms" className="text-orange-400 hover:text-orange-300">Terms of Service</Link>, <Link href="/privacy" className="text-orange-400 hover:text-orange-300">Privacy Policy</Link>, and <Link href="/community-standards" className="text-orange-400 hover:text-orange-300">Community Standards</Link>.</span></label>
+          <label className="mb-3 flex items-start gap-3 text-sm text-gray-400"><input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} className="mt-1 h-4 w-4 accent-orange-500" /><span>I agree to the <Link href="/terms" className="text-orange-400 hover:text-orange-300">Terms of Service</Link>, <Link href="/privacy" className="text-orange-400 hover:text-orange-300">Privacy Policy</Link>, and <Link href="/community-standards" className="text-orange-400 hover:text-orange-300">Community Standards</Link>.</span></label>
 
-        <button
-          onClick={handleSignup}
-          disabled={loading}
-          className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition mt-2"
-        >
-          {loading ? 'Creating account...' : 'Sign Up'}
-        </button>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition mt-2"
+          >
+            {loading ? 'Creating account...' : 'Sign Up'}
+          </button>
+        </form>
 
         {message && (
           <p className={`${success ? 'text-green-400' : 'text-red-400'} text-sm mt-3 text-center`}>

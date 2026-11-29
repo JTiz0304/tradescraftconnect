@@ -80,7 +80,11 @@ Review pending/failed backlog and `needs_review` daily during the pilot. Worker
 HTTP responses and logs contain aggregate counts only. An increasing backlog,
 repeated non-200 scheduler responses or unresolved review items blocks expansion.
 
-## Reviewed rollout order — not yet applied
+## Deployment and recovery reference
+
+This setup has been deployed. Do not reapply it to the existing database. The
+steps below document the deployment and recovery dependencies. Use
+`SOFT_ROLLOUT_CHECKLIST.md` for final browser sign-off.
 
 The current preview and production share one Supabase database. Do not apply the
 queue migration merely to test a preview; it changes production event handling.

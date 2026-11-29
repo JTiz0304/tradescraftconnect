@@ -70,10 +70,14 @@ export default function UpdatePasswordPage() {
         {verifying ? (
           <p className="text-center text-gray-400">Verifying your reset link...</p>
         ) : recoveryReady ? (
-          <>
+          <form onSubmit={event => { event.preventDefault(); void handleUpdate() }}>
             <input
               type="password"
               placeholder="New Password"
+              aria-label="New password"
+              autoComplete="new-password"
+              minLength={8}
+              required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={inputClass}
@@ -81,20 +85,23 @@ export default function UpdatePasswordPage() {
             <input
               type="password"
               placeholder="Confirm New Password"
+              aria-label="Confirm new password"
+              autoComplete="new-password"
+              minLength={8}
+              required
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleUpdate()}
               className={inputClass}
             />
 
             <button
-              onClick={handleUpdate}
+              type="submit"
               disabled={loading}
               className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition mt-2"
             >
               {loading ? 'Updating...' : 'Update Password'}
             </button>
-          </>
+          </form>
         ) : (
           <a href="/reset-password" className="block rounded-xl bg-orange-500 px-4 py-3 text-center font-semibold text-white transition hover:bg-orange-600">Request a new reset link</a>
         )}

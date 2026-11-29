@@ -111,3 +111,10 @@ export function calculateProfileCompletion(profile: Partial<MemberProfile>) {
 
   return Math.round((complete / values.length) * 100)
 }
+
+// Older profiles may include a unit in the stored free-text radius.
+export function formatRadius(value: string | null | undefined) {
+  if (!value?.trim()) return ''
+  const radius = value.trim().replace(/\s*(?:mi(?:les?)?|mile radius)\s*$/i, '').trim()
+  return /^\d+(?:\.\d+)?$/.test(radius) ? `${radius} ${Number(radius) === 1 ? 'mile' : 'miles'}` : value.trim()
+}

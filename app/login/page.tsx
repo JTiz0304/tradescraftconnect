@@ -30,37 +30,38 @@ export default function LoginPage() {
         <h1 className="text-3xl font-bold text-center mb-2">Welcome back</h1>
         <p className="text-gray-400 text-center mb-8">Log in to your TradesCraftConnect account</p>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          aria-label="Email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={inputClass}
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          aria-label="Password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-          className={inputClass}
-        />
+        <form onSubmit={event => { event.preventDefault(); void handleLogin() }}>
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            aria-label="Email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputClass}
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            aria-label="Password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className={inputClass}
+          />
 
-        <button
-          onClick={handleLogin}
-          disabled={loading}
-          className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition mt-2"
-        >
-          {loading ? 'Logging in...' : 'Log In'}
-        </button>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition mt-2"
+          >
+            {loading ? 'Logging in...' : 'Log In'}
+          </button>
+        </form>
 
         {message && <p className="text-red-400 text-sm mt-3 text-center">{message}</p>}
 
